@@ -10,7 +10,6 @@ class Categoria(Enum):
     PLOMERIA = "Plomería"
     OTROS = "Otros"
 
-
 class Producto:
     """Representa un producto en la ferretería."""
     _contador = 1000
@@ -24,3 +23,17 @@ class Producto:
         if cantidad < 0:
             raise ValueError("La cantidad no puede ser negativa")
         
+        Producto._contador += 1
+        self.id_producto = Producto._contador
+        self.nombre = nombre.strip()
+        self.descripcion = descripcion.strip()
+        self.precio = precio
+        self.cantidad = cantidad
+        self.categoria = categoria
+        self.fecha_creacion = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    
+    def actualizar_cantidad(self, cantidad: int) -> bool:
+        if cantidad < 0:
+            raise ValueError("La cantidad no puede ser negativa")
+        self.cantidad = cantidad
+        return True    
