@@ -1,5 +1,6 @@
-from datetime import datetime
 from enum import Enum
+from datetime import datetime
+
 
 class Categoria(Enum):
     """Categorías de productos de ferretería."""
@@ -9,6 +10,7 @@ class Categoria(Enum):
     ELECTRICIDAD = "Electricidad"
     PLOMERIA = "Plomería"
     OTROS = "Otros"
+
 
 class Producto:
     """Representa un producto en la ferretería."""
@@ -22,7 +24,7 @@ class Producto:
             raise ValueError("El precio no puede ser negativo")
         if cantidad < 0:
             raise ValueError("La cantidad no puede ser negativa")
-        
+
         Producto._contador += 1
         self.id_producto = Producto._contador
         self.nombre = nombre.strip()
@@ -31,9 +33,21 @@ class Producto:
         self.cantidad = cantidad
         self.categoria = categoria
         self.fecha_creacion = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    
+
     def actualizar_cantidad(self, cantidad: int) -> bool:
         if cantidad < 0:
             raise ValueError("La cantidad no puede ser negativa")
         self.cantidad = cantidad
-        return True    
+        return True
+
+    def actualizar_precio(self, precio: float) -> bool:
+        if precio < 0:
+            raise ValueError("El precio no puede ser negativo")
+        self.precio = precio
+        return True
+
+    def calcular_valor_total(self) -> float:
+        return self.precio * self.cantidad
+
+    def __str__(self) -> str:
+        return f"{self.id_producto} | {self.nombre} | S/.{self.precio} | Stock: {self.cantidad}"
